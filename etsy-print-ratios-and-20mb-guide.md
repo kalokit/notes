@@ -11,11 +11,13 @@ keywords:
 updated: "2026"
 ---
 
+English | [简体中文](./etsy-print-ratios-and-20mb-guide.zh-CN.md)
+
 # Etsy Print Ratios & the 20 MB Limit: Complete Reference Guide (2026)
 
 If you sell printable wall art on Etsy, most of the busywork happens after the artwork is finished: exporting five aspect ratios, verifying 300 DPI headers, renaming files cleanly, writing a buyer print guide, and discovering one ZIP is 23 MB when Etsy caps uploads at 20 MB.
 
-This reference pulls every number you need onto one page—all five standard frame ratios, exact crop loss between them, why pixel count alone isn't enough for 300 DPI, and reliable ways to stay inside Etsy's 5-file / 20 MB ceiling without soft prints.
+This reference puts every number you need on one page: all five standard frame ratios, exact crop loss between them, why pixel count alone isn't enough for 300 DPI, and reliable ways to stay under Etsy's 5-file / 20 MB ceiling without losing print sharpness.
 
 ---
 
@@ -207,7 +209,7 @@ Include a concise 1-page English PDF in every listing covering:
 
 If you prefer doing this inside Photoshop, Canva, or Affinity—bookmark the charts above and save an export preset once.
 
-If you'd rather skip the manual resizing loop, we built **KaloKit PrintPack** ([kalokit.com/printpack](https://kalokit.com/printpack))—a tool that runs **100% locally in your browser** (zero artwork uploads, works even in airplane mode). You can export any 2 ratios free with true 300 DPI headers and no watermark, or unlock all 5 ratios, custom sizes (up to 5), batch queues (up to 20 artworks), automatic ≤20 MB JPEG tuning/multi-volume ZIP splitting, and Print Size Guide PDFs with your shop name and thank-you note (no KaloKit footer) for a **$19 one-time payment**.
+If you'd rather skip the manual resizing loop, we built **KaloKit PrintPack** ([kalokit.com/printpack](https://kalokit.com/printpack)). It runs **100% locally in your browser** so original artwork never leaves your machine (it even works in airplane mode). You can export any 2 ratios for free with true 300 DPI headers and no watermark, or upgrade for **$19 once** to get all 5 ratios, up to 5 custom sizes, batch queues (up to 20 artworks), automatic ≤20 MB JPEG tuning and multi-volume ZIP splitting, and Print Size Guide PDFs branded with your own shop name and thank-you note.
 
 ---
 

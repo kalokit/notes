@@ -11,6 +11,8 @@ keywords:
 updated: "2026"
 ---
 
+English | [简体中文](./browser-local-300dpi-jpeg-png-headers.zh-CN.md)
+
 # Why `canvas.toBlob()` Drops 300 DPI — and How to Write Clean JPEG & PNG Headers in the Browser
 
 If you build a browser-based print tool, you hit this surprise almost immediately: you carefully size a canvas to `4800 × 7200` pixels (16×24 inches at 300 DPI), call `canvas.toBlob(cb, "image/jpeg", 0.92)`, open the output in Photoshop or macOS Preview, and see:
@@ -58,7 +60,7 @@ For a canvas-re-encoded print export—where pixels are already decoded upright 
 
 - Zero conflicting DPI values across Photoshop, Preview, Windows Explorer, and print labs.
 - No double-rotation bugs from stale EXIF `Orientation` (`0x0112`) tags.
-- Accidental GPS, camera serial, and editing-history metadata is automatically removed (a meaningful privacy win).
+- Accidental GPS, camera serial, and editing-history metadata is automatically removed (a practical privacy bonus).
 
 > **Color profile caveat:** Do **not** blindly strip `APP2` (`0xFF 0xE2`). That is where embedded `ICC_PROFILE` color profiles live. Keep unknown or color-critical segments (`APP2`, `DQT`, `DHT`, `DRI`, `SOF*`) untouched unless you intentionally re-tag sRGB.
 
@@ -391,11 +393,11 @@ Confirm that JPEG `XResolution` / `YResolution` report `300` with no stale `APP1
 
 ---
 
-## Building Zero-Upload Tools
+## Why Keep Print Packaging Local
 
-Keeping resizing, header injection, PDF guide generation, and ZIP packaging strictly on the client isn't just a privacy story—it also eliminates server bandwidth bills, object storage cleanup, and CPU timeouts on serverless free tiers. Users can open DevTools (or turn on airplane mode) and verify for themselves that zero image bytes leave their machine.
+For high-resolution print files, keeping resizing, header injection, PDF guide generation, and ZIP packaging strictly on the client isn't just a privacy story. It also eliminates server bandwidth bills, temporary object storage cleanup, and CPU timeouts on serverless tiers. Users can open DevTools (or turn on airplane mode) and verify for themselves that zero image bytes leave their machine.
 
-We use this exact architecture in **KaloKit PrintPack** ([kalokit.com/printpack](https://kalokit.com/printpack)), a local-only 300 DPI print packager for digital wall art creators. Questions or edge cases with weird JPEG segments from real print labs? Drop a note at [hello@kalokit.com](mailto:hello@kalokit.com).
+We use this exact pipeline in **KaloKit PrintPack** ([kalokit.com/printpack](https://kalokit.com/printpack)), a browser-local 300 DPI print packager for digital wall art creators. Run into weird JPEG segments from a real print lab? Send a note to [hello@kalokit.com](mailto:hello@kalokit.com).
 
 ---
 
