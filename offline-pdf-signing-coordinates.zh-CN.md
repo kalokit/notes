@@ -100,7 +100,7 @@ export function computePdfPlacementRect(
 
 ### 面向裁剪页与旋转页的进阶扩展（Edge-Case Extension）
 
-对于常见的办公软件导出合同、发票与表单，可见区域 `CropBox` 通常与 `MediaBox` 重合、原点在 `(0, 0)` 且无旋转，直接用 `page.getSize()` 即可准确落位。
+对于常见的办公软件导出合同、发票与表单，可见区域 `CropBox` 通常与 `MediaBox` 重合、原点在 `(0, 0)` 且无旋转，直接用 `page.getSize()` 即可准确摆放位置。
 
 如果你的工具需要重点适配**印前裁切稿或横向扫描件 PDF**，可以在上述基础变换上增加两项进阶扩展：
 - **非零 `CropBox` 偏移（`page.getCropBox()`）：** 部分扫描版或印刷排版的 PDF 在更大的 `MediaBox` 内裁出可见区域（例如 `CropBox = [36, 36, 576, 756]`）。渲染器只展示 `CropBox`，此时改用 `pdfX = cropBox.x + x * cropBox.width` 与 `pdfY = cropBox.y + cropBox.height - (y + normalizedHeight) * cropBox.height` 可消除半英寸左右的整体偏移。
@@ -114,7 +114,7 @@ export function computePdfPlacementRect(
 
 常见签名弹窗的画板大概是 `480 × 180` CSS 像素。如果底层位图也只按 `480 × 180` 采样，嵌进 300 DPI 打印合同里稍微放大，斜笔画立刻变成满屏阶梯锯齿。
 
-解法很直接：无论用户用的是普通 1080p 显示器还是 Retina 屏，**画板内部像素缓冲都至少按 `2x` 兜底**（高分屏按实际 `devicePixelRatio`）：
+解法很直接：无论用户用的是普通 1080p 显示器还是 Retina 屏，**画板内部像素缓冲都至少按 `2x` 保底**（高分屏按实际 `devicePixelRatio`）：
 
 ```ts
 export function setupHiDpiPad(
